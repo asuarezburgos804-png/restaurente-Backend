@@ -1,0 +1,23 @@
+# Fly.io configuration for Spring Boot application
+app = "restaurante-api-federjj-unique-2024"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+  builder = "dockerfile"
+  buildpacks = []
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  interval = 10000
+  grace_period = "5s"
+  method = "GET"
+  path = "/api/health"
+  timeout = 5000
+  protocol = "http"
